@@ -1,67 +1,65 @@
-# Amazon Sentiment Analysis
+# RL Snake 🐍🤖
 
-This project performs sentiment analysis on Amazon reviews using various machine learning models. It features an interactive Streamlit web application that allows users to input text and receive sentiment predictions from multiple ensemble learning models.
+A Reinforcement Learning agent that learns to play the classic Snake game from scratch. This project features a custom-built Neural Network library implemented using NumPy, without relying on high-level DL frameworks like PyTorch or TensorFlow.
 
-## Features
+## 🌟 Features
 
-- **Multi-Model Analysis**: Utilizes several powerful machine learning algorithms for sentiment classification:
-  - Random Forest
-  - Gradient Boosting
-  - XGBoost
-  - CatBoost
-  - AdaBoost
-  - Bagging
-- **Text Preprocessing**: Includes robust text cleaning, tokenization, stop word removal, and lemmatization using NLTK.
-- **Interactive UI**: A user-friendly web interface built with Streamlit.
-- **Real-time Predictions**: Get instant sentiment feedback (Positive/Negative) with confidence scores.
+- **Reinforcement Learning**: Uses Deep Q-Learning (DQN) to train the agent.
+- **Custom Neural Network**: A fully functional Neural Network implementation built from the ground up using NumPy (supports Dense layers, ReLU, Softmax, MSE Loss, etc.).
+- **Interactive Visualization**: The game is rendered using `pygame-ce`, allowing you to watch the agent learn in real-time.
+- **Experience Replay**: The agent learns from past experiences to improve stability and convergence.
 
-## Installation
+## 🛠️ Installation
 
-1. **Clone the repository** (if you haven't already):
-   ```bash
-   git clone <repository-url>
-   cd Amazon-Sentiment-Analysis
-   ```
+1.  **Clone the repository** (if you haven't already):
+    ```bash
+    git clone <repository-url>
+    cd RL-snake
+    ```
 
-2. **Install dependencies**:
-   It is recommended to use a virtual environment.
-   ```bash
-   pip install -r requirements.txt
-   ```
+2.  **Install Dependencies**:
+    This project requires Python 3.12+. You can install the required packages using pip:
+    ```bash
+    pip install numpy pygame-ce
+    ```
 
-## Usage
+## 🚀 Usage
 
-1. **Run the Streamlit application**:
-   ```bash
-   streamlit run sentiment_analysis_app.py
-   ```
+To start the training process and watch the agent play, simply run the `main.py` script:
 
-2. **Interact with the App**:
-   - Open your web browser to the URL provided in the terminal (usually `http://localhost:8501`).
-   - Enter a review or text snippet in the input box.
-   - Click the "Analyze Sentiment" button.
-   - View the predictions from different models and the overall consensus.
+```bash
+python main.py
+```
 
-## Project Structure
+The game window will open, and you will see the snake attempting to eat the food. Initially, the movements will be random, but as the agent explores and learns from rewards/penalties, it will become better at the game.
 
-- `sentiment_analysis_app.py`: The main Streamlit application file containing the UI and inference logic.
-- `Sentiment_analysis.ipynb`: Jupyter Notebook used for exploratory data analysis (EDA), data preprocessing, and training the machine learning models.
-- `models/`: Directory containing the trained model files (`.pkl`) and preprocessing objects (vectorizer, label encoder).
-- `requirements.txt`: List of Python packages required to run the project.
+## 📂 Project Structure
 
-## Models
+- **`main.py`**: The entry point of the application. It handles the game loop, renders the game using Pygame, and coordinates the agent's actions.
+- **`agent.py`**: Contains the `Agent` class which defines the Q-Learning logic, memory management (Experience Replay), and the training loop.
+- **`nn.py`**: The heart of the custom Deep Learning framework. It contains classes for `Dense` layers, Activations (`ReLU`, `Softmax`), Loss functions, and the `Sequential` model.
+- **`helper.py`**: Utility functions and constants for the game (screen size, colors, asset loading).
+- **`Graphics/` & `Font/`**: Assets used for rendering the game.
 
-The project uses a collection of ensemble methods to ensure robust predictions. The models are trained on Amazon review data and can classify text as either **Positive** or **Negative**.
+## 🧠 How it Works
 
-## Dependencies
+The agent makes decisions based on the current **State** of the game.
 
-Key dependencies include:
-- `streamlit`
-- `nltk`
-- `scikit-learn`
-- `pandas`
-- `numpy`
-- `xgboost`
-- `catboost`
-- `matplotlib`
-- `seaborn`
+### State
+The state is a vector representing the environment, including:
+- Danger direction (Straight, Right, Left)
+- Current direction of the snake
+- Relative location of the food
+
+### Action
+The neural network outputs an action:
+- `[1, 0, 0]` -> Keep Straight
+- `[0, 1, 0]` -> Turn Right
+- `[0, 0, 1]` -> Turn Left
+
+### Reward System
+- **+10**: Eating food 🍎
+- **-10**: Game Over (hitting wall or self) 💀
+- **0**: Standard move
+
+The agent uses the **Bellman Equation** to update its Q-values and minimize the loss between predicted Q-values and target Q-values.
